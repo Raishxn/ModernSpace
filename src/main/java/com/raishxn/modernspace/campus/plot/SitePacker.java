@@ -23,7 +23,7 @@ final class SitePacker {
 
     private SitePacker() {}
 
-    record Site(String stage, String district, int x, int z, PlannedCampus.Bounds court) {}
+    record Site(String stage, String district, int x, int z, PlannedCampus.Bounds court, PlannedCampus.Bounds apron) {}
 
     /** The authored sites of a layout, or an empty list when its plots carry no court bounds. */
     static List<Site> sites(JsonObject layout) {
@@ -33,9 +33,13 @@ final class SitePacker {
             JsonObject plot = element.getAsJsonObject();
             if (!plot.has("courtBounds")) return List.of();
             JsonArray b = plot.getAsJsonArray("courtBounds");
+            // EN: the paved apron drawn for the site; the court around it also holds trees. PT: o pátio pavimentado
+            //     desenhado para o lote; o court em volta também tem árvores. ZH: 场地铺装区；外围 court 还有树木。
+            JsonArray a = plot.has("apronBounds") ? plot.getAsJsonArray("apronBounds") : b;
             sites.add(new Site(plot.get("stage").getAsString(), plot.has("district") ? plot.get("district").getAsString() : "",
                     plot.get("x").getAsInt(), plot.get("z").getAsInt(),
-                    new PlannedCampus.Bounds(b.get(0).getAsInt(), b.get(1).getAsInt(), b.get(2).getAsInt(), b.get(3).getAsInt())));
+                    new PlannedCampus.Bounds(b.get(0).getAsInt(), b.get(1).getAsInt(), b.get(2).getAsInt(), b.get(3).getAsInt()),
+                    new PlannedCampus.Bounds(a.get(0).getAsInt(), a.get(1).getAsInt(), a.get(2).getAsInt(), a.get(3).getAsInt())));
         }
         return sites;
     }
@@ -56,16 +60,17 @@ final class SitePacker {
             String stage = machine.get("stage").getAsString(), theme = machine.get("theme").getAsString();
             Site best = null; int bestRank = Integer.MAX_VALUE; long bestArea = Long.MAX_VALUE;
             for (Site site : free) {
-                if (site.court.width() < w || site.court.depth() < d + FORECOURT) continue;
+                if (site.apron.width() < w || site.apron.depth() < d) continue;
                 int rank = (site.stage.startsWith(stage) ? 0 : 2) + (site.district.equals(theme) ? 0 : 1);
-                long courtArea = (long) site.court.width() * site.court.depth();
+                long courtArea = (long) site.apron.width() * site.apron.depth();
                 if (rank < bestRank || rank == bestRank && courtArea < bestArea) { best = site; bestRank = rank; bestArea = courtArea; }
             }
             if (best == null) { unplaced.add(machine); continue; }
             free.remove(best);
-            var court = best.court;
-            int x = Math.max(court.minX(), Math.min(court.maxX() - w + 1, (court.minX() + court.maxX() + 1) / 2 - w / 2));
-            int z = Math.max(court.minZ() + FORECOURT, Math.min(court.maxZ() - d + 1, best.z));
+            // Centred on the apron, so the whole footprint and the controller stay on the drawn area.
+            var apron = best.apron;
+            int x = apron.minX() + (apron.width() - w) / 2;
+            int z = Math.max(apron.minZ(), Math.min(apron.maxZ() - d + 1, Math.max(best.court.minZ() + FORECOURT, apron.minZ() + (apron.depth() - d) / 2)));
             var anchor = machine.getAsJsonArray("groundOffset");
             String id = machine.get("id").getAsString();
             int slot = slots.merge(id, 1, Integer::sum) - 1;
