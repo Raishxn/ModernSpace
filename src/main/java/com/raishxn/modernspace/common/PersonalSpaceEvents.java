@@ -35,6 +35,7 @@ public final class PersonalSpaceEvents {
      */
     private static void serverStarted(ServerStartedEvent event) {
         var server = event.getServer();
+        com.raishxn.modernspace.campus.catalog.RuntimeCampusCatalog.warmUp();
         for (int id : PersonalSpaceDirectory.get(server).dimensions().keySet()) {
             try {
                 PersonalSpaceWorlds.load(server, id);

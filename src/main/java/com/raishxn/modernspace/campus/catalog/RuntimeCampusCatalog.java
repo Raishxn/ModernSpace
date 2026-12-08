@@ -68,6 +68,27 @@ public final class RuntimeCampusCatalog {
         return emptyCatalog();
     }
 
+    /**
+     * EN: builds the upstream catalog on a background thread at server start, so creating a preset dimension does not
+     *     freeze the server for the ~25 s the previews take when the disk cache misses (new mod versions).
+     * PT: monta o catálogo do GTCEu numa thread de fundo ao iniciar o servidor, para que criar uma dimensão com preset
+     *     não congele o servidor pelos ~25 s das prévias quando o cache em disco não serve (versões novas de mods).
+     * ZH: 服务器启动时在后台线程构建目录，避免磁盘缓存失效时创建预设维度让服务器卡住约 25 秒。
+     */
+    public static void warmUp() {
+        if (gregTechAvailable() || !upstreamAvailable()) return;
+        Thread thread = new Thread(() -> {
+            try {
+                GtceuMachineCatalog.json();
+            } catch (Throwable error) {
+                ModernSpace.LOGGER.warn("[campus] Catalog warm-up failed: {}", error.toString());
+            }
+        }, "modernspace-catalog-warmup");
+        thread.setDaemon(true);
+        thread.setPriority(Thread.MIN_PRIORITY);
+        thread.start();
+    }
+
     private static volatile Boolean upstream;
 
     /** Upstream GTCEu (7.x): machine plots from preview shapes instead of the multiblockpro API. */
