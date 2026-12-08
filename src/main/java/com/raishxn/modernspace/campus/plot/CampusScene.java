@@ -118,7 +118,7 @@ public final class CampusScene {
     }
 
     private record Point(double u, double v) {}
-    private record Shape(String type, Bounds bounds, String material, int inner, int axis, List<Point> points) {
+    private record Shape(String type, Bounds bounds, String material, int inner, int axis, List<Point> points, Taper taper) {
         boolean contains(int x, int y, int z) {
             if (!bounds.contains(x, y, z) || !volume(x, y, z, 0)) return false;
             return inner == 0 || !volume(x, y, z, inner);
@@ -128,6 +128,7 @@ public final class CampusScene {
             int maxX = bounds.maxX - inset, maxY = bounds.maxY - inset, maxZ = bounds.maxZ - inset;
             if (x < minX || x > maxX || y < minY || y > maxY || z < minZ || z > maxZ) return false;
             if (type.equals("box")) return true;
+            if (taper != null) return taper.contains(x, y, z);
             if (type.equals("ellipsoid")) return normalized(x, minX, maxX) + normalized(y, minY, maxY)
                     + normalized(z, minZ, maxZ) <= 1.0 + 1.0e-10;
             int u = axis == 0 ? y : x, v = axis == 2 ? y : z;
@@ -141,6 +142,33 @@ public final class CampusScene {
             }
             return normalized(u, minU, maxU) + normalized(v, minV, maxV) <= radius * radius + 1.0e-10;
         }
+    }
+
+    /** A capsule whose radius changes linearly between two endpoints (tree trunks and roots in Woodland Lakes). */
+    private record Taper(int x, int y, int z, int dx, int dy, int dz, int radius, int deltaRadius, double inverseLengthSquared) {
+        boolean contains(int px, int py, int pz) {
+            double ox = px - x, oy = py - y, oz = pz - z;
+            double t = Math.max(0, Math.min(1, (ox * dx + oy * dy + oz * dz) * inverseLengthSquared));
+            double u = ox - t * dx, v = oy - t * dy, w = oz - t * dz, r = radius + t * deltaRadius;
+            return u * u + v * v + w * w <= r * r;
+        }
+    }
+
+    private static Taper taper(Bounds bounds, JsonArray endpoints) {
+        if (endpoints.size() != 2) throw new IllegalArgumentException("Scene taper requires two endpoints");
+        int[][] values = new int[2][4];
+        for (int i = 0; i < 2; i++) {
+            JsonArray endpoint = array(endpoints.get(i), "taper endpoint");
+            if (endpoint.size() != 4) throw new IllegalArgumentException("Scene taper endpoint requires x, y, z, radius");
+            for (int j = 0; j < 4; j++) values[i][j] = coordinate(endpoint.get(j));
+            if (values[i][3] < 1 || !bounds.contains(values[i][0], values[i][1], values[i][2]))
+                throw new IllegalArgumentException("Invalid scene taper endpoint");
+        }
+        int[] p = values[0], q = values[1];
+        int dx = q[0] - p[0], dy = q[1] - p[1], dz = q[2] - p[2];
+        double lengthSquared = (double) dx * dx + (double) dy * dy + (double) dz * dz;
+        if (lengthSquared == 0) throw new IllegalArgumentException("Scene taper endpoints must differ");
+        return new Taper(p[0], p[1], p[2], dx, dy, dz, p[3], q[3] - p[3], 1.0 / lengthSquared);
     }
 
     private static double normalized(int value, int min, int max) {
@@ -194,7 +222,7 @@ public final class CampusScene {
         for (JsonElement element : array) {
             JsonObject json = object(element, "shape");
             String type = string(json.get("type"), "shape.type");
-            if (!Set.of("box", "ellipsoid", "cylinder", "cone", "polygon").contains(type))
+            if (!Set.of("box", "ellipsoid", "cylinder", "cone", "polygon", "taper").contains(type))
                 throw new IllegalArgumentException("Unknown scene shape: " + type);
             JsonArray b = array(json.get("bounds"), "shape.bounds");
             if (b.size() != 6) throw new IllegalArgumentException("Scene bounds require six coordinates");
@@ -227,7 +255,8 @@ public final class CampusScene {
                 for (Point point : points) { area += previous.u * point.v - point.u * previous.v; previous = point; }
                 if (Math.abs(area) < 1.0e-9) throw new IllegalArgumentException("Scene polygon must have nonzero area");
             }
-            result.add(new Shape(type, bounds, material, inner, axis, List.copyOf(points)));
+            Taper taper = type.equals("taper") ? taper(bounds, array(json.get("endpoints"), "shape.endpoints")) : null;
+            result.add(new Shape(type, bounds, material, inner, axis, List.copyOf(points), taper));
         }
         return List.copyOf(result);
     }

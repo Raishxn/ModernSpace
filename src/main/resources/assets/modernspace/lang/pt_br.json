@@ -476,5 +476,12 @@
   "gui.personalWorld.plotPreset.title": "Presets de lotes e campus",
   "gui.personalWorld.plotPreset.use": "Usar este preset",
   "chat.personalWorld.badPlotPreset": "Configurações não alteradas: este preset de lotes ou campus não é permitido neste servidor",
-  "item.modernspace.plot_world_controller.modernspace_usage": "Botão direito: painel de lotes/campus da dimensão onde você está (informações, mapa do campus, código)"
+  "item.modernspace.plot_world_controller.modernspace_usage": "Botão direito: painel de lotes/campus da dimensão onde você está (informações, mapa do campus, código)",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined": "Campus dos Lagos de Pedra e Madeira",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_hint": "Um campus de 5000×5000 com ilhas de floresta antiga, ruas no bosque e pátios abertos na frente das máquinas.",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_ae_hint": "Quatro torres de pedra e uma passarela coberta cercam o pátio, com travessias niveladas nos quatro acessos.",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_districts_hint": "Quatro distritos, 220 lotes de máquina e uma área livre de 28 blocos na frente dos lotes grandes.",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_controller_hint": "Use o teleportador central para abrir o mapa, achar lotes e viajar.",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_authored": "Bancos de pedra e canais sinuosos formam o leito dos lagos; trilhas e píeres de madeira levam às árvores gigantes.",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_materials": "Pedra cinza, cobre oxidado e lanternas quentes marcam ruas, trilhas e píeres."
 }

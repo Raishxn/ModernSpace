@@ -6,7 +6,13 @@ All notable changes to this project will be documented in this file.
 
 ## [0.3.2] - Unreleased
 
+### 🐛 Fixes
+* Creating a preset dimension no longer freezes the server for ~25 s: the campus machine catalog is built in the
+  background when the server starts.
+
 ### ✨ New
+* **Stone & Timber Lakes Campus**: new 5000×5000 campus preset (Woodland Lakes v2, ported from GTL-Enhancedcore 5.5.9),
+  with old-growth islands, lakes, woodland streets and 220 machine sites. Campus scenes gain the `taper` shape.
 * **Plot and campus presets**: a personal dimension can now be created from a preset where each multiblock gets its
   own space (plot) in a grid, or from a whole campus layout. The preset is chosen on the dimension edit screen
   (or pasted as a share code), is locked once the dimension exists and can be disabled with `allowPlotPresets`.

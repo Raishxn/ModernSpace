@@ -476,5 +476,12 @@
   "gui.personalWorld.plotPreset.title": "地块与园区预设",
   "gui.personalWorld.plotPreset.use": "使用此预设",
   "chat.personalWorld.badPlotPreset": "设置未更改：本服务器不允许此地块或园区预设",
-  "item.modernspace.plot_world_controller.modernspace_usage": "右键：打开所在维度的地块/园区面板（信息、园区地图、分享码）"
+  "item.modernspace.plot_world_controller.modernspace_usage": "右键：打开所在维度的地块/园区面板（信息、园区地图、分享码）",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined": "石木林湖园区",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_hint": "5000×5000 石木林湖园区：湖心古树、林荫路网和开敞的机器前庭。",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_ae_hint": "四座石墩与环廊围合中庭，四向街道均有齐平的过街口。",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_districts_hint": "四个生产区、220 个独立机位；巨构前方留出 28 格操作带。",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_controller_hint": "用中央传送器查看园区地图、查找并传送到机位。",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_authored": "浅滩与深槽下铺天然石床，林径和木栈桥通向湖心古树。",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_materials": "灰石铺路，铜饰和暖灯分别点亮街道、林径与栈桥。"
 }

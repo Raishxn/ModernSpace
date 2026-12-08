@@ -106,6 +106,59 @@
           "precision": 16752895
         }
       }
+    },
+    {
+      "id": "woodland_lakes_v2_refined",
+      "nameKey": "modernspace.create_world_plot.woodland_lakes_v2_refined",
+      "descriptionKey": "modernspace.create_world_plot.woodland_lakes_v2_refined_hint",
+      "catalogResource": "runtime:gtregistry",
+      "layoutResource": "/data/modernspace/campus/woodland_lakes_v2_refined_layout.json",
+      "architectureResource": "/data/modernspace/campus/woodland_lakes_v2_refined_architecture.json",
+      "engine": "file_scene",
+      "terrain": {
+        "materials": {
+          "quartz": "minecraft:smooth_sandstone",
+          "dark": "minecraft:deepslate_bricks",
+          "floor": "minecraft:polished_andesite",
+          "road": "minecraft:gray_concrete",
+          "light": "minecraft:ochre_froglight",
+          "yellow": "minecraft:cut_sandstone",
+          "green": "minecraft:grass_block",
+          "leaves": "minecraft:oak_leaves[persistent=true]",
+          "slab": "minecraft:cut_sandstone_slab[type=bottom]",
+          "iron": "minecraft:deepslate_bricks",
+          "column": "minecraft:cut_sandstone",
+          "accent": "minecraft:brown_terracotta"
+        },
+        "dimensions": {
+          "mainRoadHalfWidth": 14,
+          "outerRoadInset": 150,
+          "boundaryWalkWidth": 8,
+          "gridPeriod": 64,
+          "serviceRingWidth": 10,
+          "defaultBedrockY": -64,
+          "defaultSurfaceY": -53
+        },
+        "previewColors": {
+          "background": 1384740,
+          "facade": 13285254,
+          "quartz": 13285254,
+          "dark": 5197903,
+          "floor": 10789274,
+          "road": 4737869,
+          "green": 7702343,
+          "yellow": 12495744,
+          "steam": 10914146,
+          "ore": 11901804,
+          "metallurgy": 12353110,
+          "chemistry": 3961459,
+          "biology": 7703627,
+          "energy": 5938316,
+          "computation": 9270430,
+          "space": 8022934,
+          "precision": 11054759
+        }
+      }
     }
   ]
 }

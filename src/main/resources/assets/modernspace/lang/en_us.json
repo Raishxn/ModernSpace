@@ -476,5 +476,12 @@
   "gui.personalWorld.plotPreset.title": "Plot and campus presets",
   "gui.personalWorld.plotPreset.use": "Use this preset",
   "chat.personalWorld.badPlotPreset": "Settings not changed: this plot or campus preset is not allowed on this server",
-  "item.modernspace.plot_world_controller.modernspace_usage": "Right-click: plot/campus panel of the dimension you are in (info, campus map, share code)"
+  "item.modernspace.plot_world_controller.modernspace_usage": "Right-click: plot/campus panel of the dimension you are in (info, campus map, share code)",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined": "Stone & Timber Lakes Campus",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_hint": "A 5000×5000 campus with old-growth islands, woodland streets and open machine forecourts.",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_ae_hint": "Four stone towers and a covered walk frame the courtyard, with flush crossings on all four approaches.",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_districts_hint": "Four districts, 220 machine sites, and a 28-block clear working apron in front of major sites.",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_controller_hint": "Use the central teleporter to open the map, find sites and travel.",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_authored": "Stone shoals and meandering channels shape the lakebeds; trails and timber piers lead to the giant trees.",
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_materials": "Gray stone, patinated copper and warm lanterns distinguish streets, trails and piers."
 }
