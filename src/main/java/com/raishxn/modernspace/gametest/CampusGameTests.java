@@ -57,6 +57,26 @@ public final class CampusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "qa_empty", batch = "plot_arrivals", timeoutTicks = 6000)
+    public static void woodlandLakesArrivalsAreSafe(GameTestHelper helper) {
+        PlotSettings plot = PlotSettings.fileCampus("woodland_lakes_v2_refined");
+        ServerLevel level = create(helper, plot);
+        var plan = com.raishxn.modernspace.campus.device.CampusPlanAccess.of(plot);
+        var probe = net.minecraft.world.entity.EntityType.ARMOR_STAND.create(level);
+        int unsafe = 0; long start = System.nanoTime(); StringBuilder first = new StringBuilder();
+        for (var target : plan.targets()) {
+            if (com.raishxn.modernspace.campus.device.CampusTeleportNetwork.safePosition(level, probe, plot, plan, target) == null) {
+                if (unsafe++ < 8) first.append(' ').append(target.kind()).append('@').append(target.arrivalX()).append(',')
+                        .append(target.arrivalZ()).append(" top=").append(level.getHeight(
+                                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, target.arrivalX(), target.arrivalZ()));
+            }
+        }
+        ModernSpace.LOGGER.info("[arrivals] {} targets, {} unsafe, {} ms, surfaceY={}:{}", plan.targets().size(), unsafe,
+                (System.nanoTime() - start) / 1_000_000, plot.surfaceY(), first);
+        helper.assertTrue(unsafe == 0, unsafe + " of " + plan.targets().size() + " arrivals unsafe:" + first);
+        helper.succeed();
+    }
+
     /** Building the generator (what level.dat decoding does) must not build the machine catalog; the first chunk does. */
     @GameTest(template = "qa_empty", batch = "plot_codec", timeoutTicks = 40)
     public static void campusGeneratorDoesNotBuildTheCatalogWhenCreated(GameTestHelper helper) {

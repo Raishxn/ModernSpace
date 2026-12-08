@@ -384,7 +384,11 @@ public final class FileCampus {
         List<ControllerMarker> markers=new ArrayList<>();
         // GTO port: plots are packed at runtime into the authored halls (HallPacker) instead of authored GTL positions.
         List<JsonObject> unplaced=new ArrayList<>();
-        List<PlannedCampus.Plot> packed=new ArrayList<>(HallPacker.pack(definition.id(),packHalls,machines.values(),hallProduction,unplaced));
+        // Woodland Lakes v2 style layouts carry authored machine sites instead of packable halls.
+        var sites=SitePacker.sites(layout);
+        List<PlannedCampus.Plot> packed=new ArrayList<>(sites.isEmpty()
+                ? HallPacker.pack(definition.id(),packHalls,machines.values(),hallProduction,unplaced)
+                : SitePacker.pack(definition.id(),sites,machines.values(),unplaced));
         for(var machine:unplaced) {
             var annex=annex(machine,halls);
             var floor=new PlannedCampus.Bounds(annex.x()+ANNEX_MARGIN,annex.z()+ANNEX_MARGIN,annex.maxX()-ANNEX_MARGIN,annex.maxZ()-ANNEX_MARGIN);

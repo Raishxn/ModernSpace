@@ -50,7 +50,8 @@ import net.minecraftforge.network.simple.SimpleChannel;
 public final class CampusTeleportNetwork {
     private static final String PROTOCOL = "5";
     private static final long SESSION_TICKS = 20 * 120, REQUEST_COOLDOWN = 20, OPEN_COOLDOWN = 10;
-    private static final int SAFE_RADIUS = 8;
+    private static final int SAFE_RADIUS = 15;
+    private static final int MAX_ARRIVAL_RISE = 48;
     private static final int MAX_LAYOUT_IDENTITY_LENGTH = 1024;
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(ModernSpace.MOD_ID, "campus_teleport"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
@@ -235,19 +236,29 @@ public final class CampusTeleportNetwork {
         reply(player, packet.id, Result.SUCCESS);
     }
 
-    private static BlockPos safePosition(ServerLevel level, ServerPlayer player, PlotSettings settings,
+    public static BlockPos safePosition(ServerLevel level, net.minecraft.world.entity.Entity player, PlotSettings settings,
                                          CampusPlanAccess.Plan plan, CampusPlanAccess.Target target) {
         int cx = target.arrivalX() >> 4, cz = target.arrivalZ() >> 4;
         // Load exactly the chosen forecourt chunk, never the full atlas or a heightmap over machines.
         level.getChunkSource().getChunk(cx, cz, ChunkStatus.FULL, true);
         for (int radius = 0; radius <= SAFE_RADIUS; radius++) for (int dx = -radius; dx <= radius; dx++) for (int dz = -radius; dz <= radius; dz++) {
             if (Math.max(Math.abs(dx), Math.abs(dz)) != radius) continue;
-            BlockPos feet = new BlockPos(target.arrivalX() + dx, settings.surfaceY() + 1, target.arrivalZ() + dz);
-            if (safeAt(level, player, plan, feet, cx, cz)) return feet;
+            int x = target.arrivalX() + dx, z = target.arrivalZ() + dz;
+            BlockPos flat = new BlockPos(x, settings.surfaceY() + 1, z);
+            if (safeAt(level, player, plan, flat, cx, cz)) return flat;
+            // EN: authored scenes (Woodland Lakes) raise ground above the flat surface; try the real top of the column.
+            // PT: cenas autorais (Woodland Lakes) elevam o chão acima da superfície plana; tenta o topo real da coluna.
+            // ZH: 场景预设（林湖园区）会把地面抬高到平面之上；改试该列的实际顶部。
+            if ((x >> 4) != cx || (z >> 4) != cz) continue;
+            int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            if (top != flat.getY() && top <= settings.surfaceY() + MAX_ARRIVAL_RISE) {
+                BlockPos raised = new BlockPos(x, top, z);
+                if (safeAt(level, player, plan, raised, cx, cz)) return raised;
+            }
         }
         return null;
     }
-    private static boolean safeAt(ServerLevel level, ServerPlayer player, CampusPlanAccess.Plan plan, BlockPos feet, int cx, int cz) {
+    private static boolean safeAt(ServerLevel level, net.minecraft.world.entity.Entity player, CampusPlanAccess.Plan plan, BlockPos feet, int cx, int cz) {
         if (feet.getY() <= level.getMinBuildHeight() || feet.getY() > level.getMaxBuildHeight()
                 || (feet.getX() >> 4) != cx || (feet.getZ() >> 4) != cz || !level.hasChunkAt(feet)
                 || !plan.bounds().contains(feet.getX(), feet.getZ())) return false;

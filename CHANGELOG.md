@@ -9,6 +9,8 @@ All notable changes to this project will be documented in this file.
 ### 🐛 Fixes
 * Creating a preset dimension no longer freezes the server for ~25 s: the campus machine catalog is built in the
   background when the server starts.
+* Stone & Timber Lakes: machines are placed on the preset's authored sites (new `SitePacker`) instead of annexes
+  outside the map, so the central teleporter finds a safe arrival for every site. Arrivals also accept raised ground.
 
 ### ✨ New
 * **Stone & Timber Lakes Campus**: new 5000×5000 campus preset (Woodland Lakes v2, ported from GTL-Enhancedcore 5.5.9),
