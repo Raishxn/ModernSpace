@@ -90,6 +90,29 @@ public final class CampusScene {
         return null;
     }
 
+    /**
+     * The topmost authored non-air block of a column, or null. Only the shapes whose bounds hold the column are tested,
+     * and at each height only those that reach it: the map of a 5000x5000 scene samples millions of columns.
+     */
+    public String topBlockAt(int x, int z) {
+        List<PlacedShape> nearby = nearby(x, z);
+        List<PlacedShape> column = new ArrayList<>();
+        int top = Integer.MIN_VALUE, bottom = Integer.MAX_VALUE;
+        for (PlacedShape shape : nearby) if (shape.bounds.containsColumn(x, z)) {
+            column.add(shape);
+            top = Math.max(top, shape.bounds.maxY); bottom = Math.min(bottom, shape.bounds.minY);
+        }
+        for (int y = top; y >= Math.max(0, bottom); y--) {
+            for (int i = column.size() - 1; i >= 0; i--) {
+                PlacedShape shape = column.get(i);
+                if (y < shape.bounds.minY || y > shape.bounds.maxY || !shape.contains(x, y, z)) continue;
+                if (!shape.shape.material.equals("minecraft:air")) return shape.shape.material;
+                break;
+            }
+        }
+        return null;
+    }
+
     /** Conservative column ceiling from intersecting AABBs, including authored air cutters. */
     public int topAt(int x, int z) {
         int result = 0;

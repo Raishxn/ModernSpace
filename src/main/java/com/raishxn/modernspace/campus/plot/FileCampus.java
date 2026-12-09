@@ -296,11 +296,8 @@ public final class FileCampus {
     public int previewColorAt(int x,int z) {
         if (!hasTerrain(x,z)) return preview("background");
         if(scene!=null) {
-            int top=scene.topAt(x,z);
-            for(int y=top;y>=0;y--) {
-                String block=scene.blockAt(x,y,z);
-                if(block!=null&&!block.equals("minecraft:air")) return preview(sceneColor(block));
-            }
+            String block=scene.topBlockAt(x,z);
+            if(block!=null) return preview(sceneColor(block));
             return preview(previewColorForSurface(surfaceBlock(null,x,z)));
         }
         var hall=hallAt(x,z);

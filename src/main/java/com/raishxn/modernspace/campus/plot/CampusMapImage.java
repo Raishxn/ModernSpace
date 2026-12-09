@@ -41,8 +41,20 @@ public final class CampusMapImage {
             case CAMPUS_FILE -> FileCampus.of(settings.campusPresetId())::previewColorAt;
             default -> throw new IllegalArgumentException("Not a campus preset");
         };
-        return sample(bounds.minX(), bounds.minZ(), bounds.width(), bounds.depth(), sampler);
+        // EN: very large campuses (Woodland Lakes, 5000x5000) are sampled every few blocks; the map is a few hundred
+        //     pixels wide on screen, so ~4M samples lose nothing visible and keep the first open to seconds.
+        // PT: campus enormes (Woodland Lakes, 5000x5000) são amostrados a cada poucos blocos; o mapa tem poucas
+        //     centenas de pixels na tela, então ~4M amostras não perdem nada visível e abrem em segundos.
+        // ZH: 超大园区（林湖，5000x5000）每隔几格采样；屏幕上地图只有几百像素，约 4M 次采样不损失可见细节且数秒内打开。
+        int step = (int) Math.max(1, Math.ceil(Math.sqrt((double) bounds.width() * bounds.depth() / MAX_SAMPLES)));
+        if (step == 1) return sample(bounds.minX(), bounds.minZ(), bounds.width(), bounds.depth(), sampler);
+        int minX = bounds.minX(), minZ = bounds.minZ();
+        return sample(0, 0, (bounds.width() + step - 1) / step, (bounds.depth() + step - 1) / step,
+                (x, z) -> sampler.applyAsInt(minX + x * step, minZ + z * step));
     }
+
+    /** Most source samples a campus map takes. */
+    static final long MAX_SAMPLES = 4_000_000L;
 
     /** Each source block is visited exactly once; negative world coordinates do not shift the sample grid. */
     public static CampusMapImage sample(int minX, int minZ, int width, int depth, IntBinaryOperator sampler) {

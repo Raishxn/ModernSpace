@@ -77,6 +77,20 @@ public final class CampusGameTests {
         helper.succeed();
     }
 
+    /** The Woodland Lakes map (5000x5000, ~60k scene shapes) is sampled in seconds, not hours. */
+    @GameTest(template = "qa_empty", batch = "plot_map", timeoutTicks = 2400)
+    public static void largeCampusMapBuildsQuickly(GameTestHelper helper) {
+        PlotSettings plot = PlotSettings.fileCampus("woodland_lakes_v2_refined");
+        var bounds = com.raishxn.modernspace.campus.device.CampusPlanAccess.of(plot).bounds();
+        long start = System.nanoTime();
+        var image = com.raishxn.modernspace.campus.plot.CampusMapImage.capture(plot, bounds);
+        long ms = (System.nanoTime() - start) / 1_000_000;
+        ModernSpace.LOGGER.info("[campus map] woodland_lakes_v2_refined {}x{} in {} ms", image.levels().get(0).width(),
+                image.levels().get(0).height(), ms);
+        helper.assertTrue(ms < 30_000, "the Woodland Lakes map took " + ms + " ms");
+        helper.succeed();
+    }
+
     /** Building the generator (what level.dat decoding does) must not build the machine catalog; the first chunk does. */
     @GameTest(template = "qa_empty", batch = "plot_codec", timeoutTicks = 40)
     public static void campusGeneratorDoesNotBuildTheCatalogWhenCreated(GameTestHelper helper) {
