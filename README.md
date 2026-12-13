@@ -21,6 +21,14 @@ Craft and place a portal, launch the in-game world editor to tailor your own pri
 
 ---
 
+## 🚀 Play With Friends — Lag-Free Hosting
+
+Give every player their own pocket dimension without slowing down your server. Get **25% OFF** unlimited Minecraft hosting on **MintServers** with code **`RAISHXN`**.
+
+[![MintServers Official Partner - 25% OFF with code RAISHXN](https://raw.githubusercontent.com/Raishxn/ModernSpace/main/mintservers-banner.png)](https://mintservers.com/aff/raishxn)
+
+---
+
 ## Table of Contents
 
 - [Why ModernSpace?](#why-modernspace)
