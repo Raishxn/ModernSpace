@@ -376,7 +376,7 @@
   "item.modernspace.portable_central_teleporter.limit": "Use only in the bound campus. Right-click another campus centre to rebind.",
   "item.modernspace.portable_central_teleporter.navigation": "Left-click a plot to select; right-click that plot or double-click to teleport.",
   "item.modernspace.portable_central_teleporter.unbound": "Not bound. Right-click the teleporter at the campus centre first.",
-  "item.modernspace.portable_central_teleporter.usage": "Right-click the teleporter at the campus centre to bind; right-click air to open its map.",
+  "item.modernspace.portable_central_teleporter.usage": "Right-click the teleporter at the campus centre to bind; right-click air to open its map. Only campus presets (5–7) have a central teleporter.",
   "item.modernspace.portable_central_teleporter.wrong_world": "Use this tool in its bound campus, or right-click this campus centre to rebind.",
   "screen.modernspace.personal_plot.already_inside": "Already Inside",
   "screen.modernspace.personal_plot.copied": "Terrain preset copied to the clipboard.",
