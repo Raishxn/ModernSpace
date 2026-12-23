@@ -483,5 +483,12 @@
   "modernspace.create_world_plot.woodland_lakes_v2_refined_districts_hint": "Four districts, 220 machine sites, and a 28-block clear working apron in front of major sites.",
   "modernspace.create_world_plot.woodland_lakes_v2_refined_controller_hint": "Use the central teleporter to open the map, find sites and travel.",
   "modernspace.create_world_plot.woodland_lakes_v2_refined_authored": "Stone shoals and meandering channels shape the lakebeds; trails and timber piers lead to the giant trees.",
-  "modernspace.create_world_plot.woodland_lakes_v2_refined_materials": "Gray stone, patinated copper and warm lanterns distinguish streets, trails and piers."
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_materials": "Gray stone, patinated copper and warm lanterns distinguish streets, trails and piers.",
+  "modernspace.create_world_plot.natural_woodland_v10": "Natural Woodland Park",
+  "modernspace.create_world_plot.natural_woodland_v10_hint": "4352×4352 woodland park with lakeside workshops and 13 airborne sites.",
+  "modernspace.create_world_plot.natural_woodland_v10_ae_hint": "From the central AE court, follow the paths to four shared workshops or the lakeside pavilions.",
+  "modernspace.create_world_plot.natural_woodland_v10_districts_hint": "219 sites across the park (69 early, 60 mid, 90 late). The largest face open water or forest.",
+  "modernspace.create_world_plot.natural_woodland_v10_controller_hint": "Central teleporters take you to the entrance. A beam marks your controller for eight seconds.",
+  "modernspace.create_world_plot.natural_woodland_v10_authored": "Sites allow for full upgrades and model clearance. Some hover over the lake.",
+  "modernspace.create_world_plot.natural_woodland_v10_materials": "Vanilla blocks form the gardens, arcades and piers. Markers guide placement. Build the machines yourself."
 }

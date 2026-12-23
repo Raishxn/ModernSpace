@@ -483,5 +483,12 @@
   "modernspace.create_world_plot.woodland_lakes_v2_refined_districts_hint": "四个生产区、220 个独立机位；巨构前方留出 28 格操作带。",
   "modernspace.create_world_plot.woodland_lakes_v2_refined_controller_hint": "用中央传送器查看园区地图、查找并传送到机位。",
   "modernspace.create_world_plot.woodland_lakes_v2_refined_authored": "浅滩与深槽下铺天然石床，林径和木栈桥通向湖心古树。",
-  "modernspace.create_world_plot.woodland_lakes_v2_refined_materials": "灰石铺路，铜饰和暖灯分别点亮街道、林径与栈桥。"
+  "modernspace.create_world_plot.woodland_lakes_v2_refined_materials": "灰石铺路，铜饰和暖灯分别点亮街道、林径与栈桥。",
+  "modernspace.create_world_plot.natural_woodland_v10": "自然林湖园区",
+  "modernspace.create_world_plot.natural_woodland_v10_hint": "4352×4352 林湖园区。林间工坊沿湖展开，十三座浮空机位隔水相望。",
+  "modernspace.create_world_plot.natural_woodland_v10_ae_hint": "中央 AE 中庭连接四座共享工坊，沿栈桥可达湖心观景台。",
+  "modernspace.create_world_plot.natural_woodland_v10_districts_hint": "219 个机位，前期 69、中期 60、后期 90。巨构分布在外湖各处。",
+  "modernspace.create_world_plot.natural_woodland_v10_controller_hint": "中央传送器送达机院入口，目标主控显示 8 秒光束。",
+  "modernspace.create_world_plot.natural_woodland_v10_authored": "按满级结构和模型预留空间，部分机位悬于水面。",
+  "modernspace.create_world_plot.natural_woodland_v10_materials": "庭院、灯廊与码头均用原版方块搭建。标记仅供定位，机器需自行建造。"
 }

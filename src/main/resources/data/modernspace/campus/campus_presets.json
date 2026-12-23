@@ -159,6 +159,59 @@
           "precision": 11054759
         }
       }
+    },
+    {
+      "id": "natural_woodland_v10",
+      "nameKey": "modernspace.create_world_plot.natural_woodland_v10",
+      "descriptionKey": "modernspace.create_world_plot.natural_woodland_v10_hint",
+      "catalogResource": "runtime:gtregistry",
+      "layoutResource": "/data/modernspace/campus/natural_woodland_v10_layout.json",
+      "architectureResource": "/data/modernspace/campus/natural_woodland_v10_architecture.json",
+      "engine": "file_scene",
+      "terrain": {
+        "materials": {
+          "quartz": "minecraft:smooth_quartz",
+          "dark": "minecraft:black_concrete",
+          "floor": "minecraft:light_gray_concrete",
+          "road": "minecraft:black_concrete",
+          "light": "minecraft:sea_lantern",
+          "yellow": "minecraft:yellow_concrete",
+          "green": "minecraft:grass_block",
+          "leaves": "minecraft:oak_leaves[persistent=true]",
+          "slab": "minecraft:smooth_quartz_slab",
+          "iron": "minecraft:polished_blackstone_bricks",
+          "column": "minecraft:oak_log",
+          "accent": "minecraft:cyan_concrete"
+        },
+        "dimensions": {
+          "mainRoadHalfWidth": 16,
+          "outerRoadInset": 12,
+          "boundaryWalkWidth": 4,
+          "gridPeriod": 64,
+          "serviceRingWidth": 4,
+          "defaultBedrockY": -64,
+          "defaultSurfaceY": -53
+        },
+        "previewColors": {
+          "background": 1451057,
+          "facade": 9605514,
+          "quartz": 14802903,
+          "dark": 2435629,
+          "floor": 10857128,
+          "road": 2435629,
+          "green": 7504724,
+          "yellow": 13086295,
+          "steam": 10914146,
+          "ore": 11901804,
+          "metallurgy": 12353110,
+          "chemistry": 3961459,
+          "biology": 7703627,
+          "energy": 5938316,
+          "computation": 9270430,
+          "space": 8022934,
+          "precision": 11054759
+        }
+      }
     }
   ]
 }
